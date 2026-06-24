@@ -65,35 +65,21 @@ class Autocompleter {
     }
 
     public function printJsInit() {
-        $str = '   jQuery(\'#' . $this->inputid . '\').sebautocompleter(\'' . $this->url . '\', {' . PHP_EOL;
-        $str .= '     resultlistclassitem: \'' . $this->options['resultlistclassitem'] . '\',' . PHP_EOL;
-        $str .= '     activeitem: \'' . $this->options['activeitem'] . '\',' . PHP_EOL;
-        $str .= '     encoding: \'' . $this->options['encoding'] . '\',' . PHP_EOL;
-        $str .= '     maxresults: ' . $this->options['maxresults'] . ',' . PHP_EOL;
-        $str .= '     minsearchstr: ' . $this->options['minsearchstr'] . ',' . PHP_EOL;
-        $str .= '     id_field:  \'' . $this->options['id_field'] . '\',' . PHP_EOL;
-        $str .= '     list_field:  \'' . $this->options['list_field'] . '\',' . PHP_EOL;
-        $str .= '     id_included: ' . ($this->options['id_included'] ? 'true,' : 'false,') . PHP_EOL;
+        $str = '$(\'#' . $this->inputid . '\').sebautocompleter(\'' . $this->url . '\', {';
+        $str .= 'resultlistclassitem: \'' . $this->options['resultlistclassitem'] . '\', ';
+        $str .= 'activeitem: \'' . $this->options['activeitem'] . '\', ';
+        $str .= 'encoding: \'' . $this->options['encoding'] . '\', ';
+        $str .= 'maxresults: ' . $this->options['maxresults'] . ', ';
+        $str .= 'minsearchstr: ' . $this->options['minsearchstr'] . ', ';
+        $str .= 'id_field:  \'' . $this->options['id_field'] . '\', ';
+        $str .= 'list_field:  \'' . $this->options['list_field'] . '\', ';
+        $str .= 'id_included: ' . ($this->options['id_included'] ? 'true,' : 'false,');
         if (!is_null($this->options['callback'])) {
-            $str .= '     callback: ' . $this->options['callback'] . ',' . PHP_EOL;
+            $str .= ' callback: ' . $this->options['callback'] . ',';
         }
-        $str .= '     csrf: \'' . $this->options['csrf'] . '\'' . PHP_EOL;
-        $str .= '  });' . PHP_EOL;
+        $str .= ' csrf: \'' . $this->options['csrf'] . '\'';
+        $str .= '});';
         return $str;
-    }
-
-    public function output() {
-        $str = $this->printDiv();
-        $str .= '<script type="text/javascript">' . PHP_EOL;
-        $str .= ' jQuery(document).ready(function() {' . PHP_EOL;
-        $str .= $this->printJsInit();
-        $str .= ' });' . PHP_EOL;
-        $str .= '</script>' . PHP_EOL;
-        return $str;
-    }
-
-    public function __toString() {
-        return $this->output();
     }
 
     /**

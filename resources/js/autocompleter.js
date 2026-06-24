@@ -1,3 +1,4 @@
+import $ from 'jquery';
 var SebAutocompleter = {
     url: null,
     div: null,
@@ -11,10 +12,10 @@ var SebAutocompleter = {
     currentElement: -1,
     init: function (input, url, options) {
         this.url = url;
-        this.input = jQuery(input);
+        this.input = $(input);
         this.inputid = this.input.attr('id');
         this.resultlistid = this.inputid + '_res_list';
-        this.resultlist = jQuery('#' + this.resultlistid);
+        this.resultlist = $('#' + this.resultlistid);
         this.options = options;
         this.build();
     },
@@ -73,7 +74,7 @@ var SebAutocompleter = {
     },
     search: function () {
         self = this;
-        self.currentRequest = jQuery.ajax({
+        self.currentRequest = $.ajax({
             url: self.url,
             data: {
                 search: self.input.val(),
@@ -97,17 +98,17 @@ var SebAutocompleter = {
             if (data.res.length > 0) {
                 for (var i = 0; i < data.res.length; i++) {
                     let obj = data.res[i];
-                    txt = (self.options.id_included ? obj[self.options.id_field] + ': ' : '') + obj[self.options.list_field];
-                    let li = jQuery('<li></li>')
+                    let txt = (self.options.id_included ? obj[self.options.id_field] + ': ' : '') + obj[self.options.list_field];
+                    let li = $('<li></li>')
                             .addClass(self.options.resultlistclassitem)
                             .data(obj)
                             .html(txt)
                             .on('click', {self: self}, self.itemclick)
                             .on('mouseover', function () {
-                                jQuery(this).addClass(self.options.activeitem)
+                                $(this).addClass(self.options.activeitem)
                             })
                             .on('mouseout', function () {
-                                jQuery(this).removeClass(self.options.activeitem)
+                                $(this).removeClass(self.options.activeitem)
                             });
                     self.resultlist.append(li);
                 }
@@ -121,7 +122,7 @@ var SebAutocompleter = {
     itemclick: function (e) {
         e.preventDefault();
         var self = e.data.self;
-        self.options.callback(jQuery(this).data());
+        self.options.callback($(this).data());
         self.resultlist.empty();
         self.input.val('');
         return false;
@@ -136,11 +137,11 @@ if (typeof Object.create !== 'function') {
     };
 }
 // table builder function
-(function (jQuery) {
+(function ($) {
     /* Create plugin */
-    jQuery.fn.sebautocompleter = function (url, options) {
+    $.fn.sebautocompleter = function (url, options) {
         return this.each(function () {
-            var element = jQuery(this);
+            var element = $(this);
             if (element.prop('tagName') != 'INPUT')
                 throw 'not a INPUT';
             // Return early if this element already has a plugin instance
@@ -152,4 +153,4 @@ if (typeof Object.create !== 'function') {
             element.data('sebautocompleter', sebautocompleter);
         });
     };
-})(jQuery);
+})($);
