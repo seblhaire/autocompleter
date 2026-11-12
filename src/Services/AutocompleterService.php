@@ -1,6 +1,9 @@
 <?php
 
-namespace Seblhaire\Autocompleter;
+namespace Seblhaire\Autocompleter\Services;
+
+use Seblhaire\Autocompleter\Classes\Autocompleter;
+use Seblhaire\Autocompleter\Contracts\AutocompleterServiceContract;
 
 class AutocompleterService implements AutocompleterServiceContract {
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Seblhaire\Autocompleter;
+namespace Seblhaire\Autocompleter\Contracts;
 
 interface AutocompleterServiceContract {
 

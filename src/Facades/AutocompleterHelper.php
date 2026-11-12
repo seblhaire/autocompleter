@@ -1,6 +1,6 @@
 <?php
 
-namespace Seblhaire\Autocompleter;
+namespace Seblhaire\Autocompleter\Facades;
 
 use Illuminate\Support\Facades\Facade;
 

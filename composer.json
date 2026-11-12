@@ -12,7 +12,7 @@
     "license": "MIT",
     "require": {
         "php": ">=8.4",
-        "illuminate/http": "^11.0|^12.0|^13.0",
+        "illuminate/http": "^13.0",
         "danielstjules/stringy": "^3.1"
     },
     "autoload": {
@@ -23,10 +23,10 @@
     "extra": {
       "laravel": {
           "providers": [
-              "Seblhaire\\Autocompleter\\AutocompleterServiceProvider"
+              "Seblhaire\\Autocompleter\\Providers\\AutocompleterServiceProvider"
           ],
           "aliases": {
-              "AutocompleterHelper": "Seblhaire\\Autocompleter\\AutocompleterHelper"
+              "AutocompleterHelper": "Seblhaire\\Autocompleter\\Facade\\AutocompleterHelper"
           }
     }
   }

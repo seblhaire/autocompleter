@@ -1,6 +1,6 @@
 <?php
 
-namespace Seblhaire\Autocompleter;
+namespace Seblhaire\Autocompleter\Classes;
 
 use Stringy\Stringy as S;
 

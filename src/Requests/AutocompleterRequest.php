@@ -1,6 +1,6 @@
 <?php
 
-namespace Seblhaire\Autocompleter;
+namespace Seblhaire\Autocompleter\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
