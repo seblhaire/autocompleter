@@ -4,7 +4,7 @@ namespace Seblhaire\Autocompleter\Facades;
 
 use Illuminate\Support\Facades\Facade;
 
-class AutocompleterHelper extends Facade {
+final class AutocompleterHelper extends Facade {
 
     /**
      * Builds a facade

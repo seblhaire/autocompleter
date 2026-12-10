@@ -6,7 +6,7 @@ use Stringy\Stringy as S;
 
 // use Barryvdh\Debugbar\Facade as DebugBar;
 
-class Utils {
+final class Utils {
 
     static public function highlite($string, $search, $classes) {
         $lowersrch = S::create($search)->toLowerCase();

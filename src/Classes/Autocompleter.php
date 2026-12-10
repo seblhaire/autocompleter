@@ -2,7 +2,7 @@
 
 namespace Seblhaire\Autocompleter\Classes;
 
-class Autocompleter {
+final class Autocompleter {
 
     protected $inputid;
     protected $label;

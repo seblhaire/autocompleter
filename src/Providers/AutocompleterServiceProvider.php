@@ -6,7 +6,7 @@ use Illuminate\Support\ServiceProvider;
 use Seblhaire\Autocompleter\Services\AutocompleterService;
 use Seblhaire\Autocompleter\Contracts\AutocompleterServiceContract;
 
-class AutocompleterServiceProvider extends ServiceProvider {
+final class AutocompleterServiceProvider extends ServiceProvider {
 
     protected $defer = true;
 
