@@ -1,16 +1,16 @@
 import $ from 'jquery';
 var SebAutocompleter = {
-    url: null,
-    div: null,
-    divinside: null,
-    resultlist: null,
+    url: null, // callback url
+    div: null, // tag
+    divinside: null,  //inside 
+    resultlist: null, 
     resultlistid: null,
     inputid: null,
     input: null,
     options: null,
     currentRequest: null,
     currentElement: -1,
-    init: function (input, url, options) {
+    init: function (input, url, options) { //inits class and build autocompleter
         this.url = url;
         this.input = $(input);
         this.inputid = this.input.attr('id');
@@ -19,7 +19,7 @@ var SebAutocompleter = {
         this.options = options;
         this.build();
     },
-    build: function () {
+    build: function () { // build autocompleter
         this.input
                 .on('keyup', {self: this}, this.inputkeypress)
                 .on('change input submit', function (e) {
@@ -28,7 +28,7 @@ var SebAutocompleter = {
                     return false;
                 });
     },
-    inputkeypress: function (e) {
+    inputkeypress: function (e) { //event keypress
         var self = e.data.self;
         if (e.which === 38 || e.which === 40 || e.which === 13) {
             e.preventDefault(); // Empêche le comportement par défaut
@@ -41,7 +41,7 @@ var SebAutocompleter = {
         }
         self.search();
     },
-    selectValue: function(e){
+    selectValue: function(e){ // event if value is selected
         var self = e.data.self;
         e.preventDefault();
         if (e.which == 13) { // enter
@@ -72,7 +72,7 @@ var SebAutocompleter = {
             }
         }
     },
-    search: function () {
+    search: function () { // search values
         self = this;
         self.currentRequest = $.ajax({
             url: self.url,
@@ -119,7 +119,7 @@ var SebAutocompleter = {
             }
         });
     },
-    itemclick: function (e) {
+    itemclick: function (e) { //event on click
         e.preventDefault();
         var self = e.data.self;
         self.options.callback($(this).data());

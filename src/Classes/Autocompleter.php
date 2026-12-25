@@ -2,14 +2,21 @@
 
 namespace Seblhaire\Autocompleter\Classes;
 
+**
+ *Autocomplete builder claa
+ * @property string $inputid input where autocompleter is built
+ * @property string $label input label
+ * @property string $url callback url 
+ * @property array $options object options
+ */
 final class Autocompleter {
 
     protected $inputid;
-    protected $label;
-    protected $url;
+    protected $label; //
+    protected $url; //ajax callv
     protected $options = [];
 
-    public function __construct($inputid, $label = '', $url, $options = []) {
+    public function __construct(string $inputid, string $label = '', string $url, array $options = []) {
         $this->inputid = $inputid;
         $this->label = $label;
         $this->url = $url;
@@ -18,19 +25,20 @@ final class Autocompleter {
         ]);
     }
 
-    public function printDiv() {
+    // prints div
+    public function printDiv(): string {
         $str = '<div id="' . $this->inputid . '_maindiv" class="' . $this->options['divclass'] . '">' . PHP_EOL;
         $str .= $this->printInsideDiv() . $this->printHelp() . '</div>' . PHP_EOL;
         return $str;
     }
-
-    public function printInsideDiv() {
+    // inside div
+    public function printInsideDiv(): string {
         $str = '<div class="' . $this->options['divinsideclass'] . '">' . PHP_EOL;
         $str .= $this->printLabel() . $this->printInput() . $this->printResultDiv() . '</div>' . PHP_EOL;
         return $str;
     }
-
-    public function printHelp() {
+    // help text
+    public function printHelp(): string {
         $str = '';
         if ($this->options['helptext'] != '') {
             $str .= '<p id="' . $this->inputid . '_help" class="' . $this->options['helpclass'] . '">' .
@@ -38,23 +46,23 @@ final class Autocompleter {
         }
         return $str;
     }
-
-    public function printResultDiv() {
+    // results div
+    public function printResultDiv(): string {
         $str = '<div id="' . $this->inputid . '_res_div"';
         $str .= ' class="' . $this->options['resultdivclass'] . '">' . PHP_EOL;
         $str .= '<ul id="' . $this->inputid . '_res_list" class="' . $this->options['resultlistclass'] . '"></ul>' . PHP_EOL;
         $str .= '</div>' . PHP_EOL;
         return $str;
     }
-
-    public function printLabel() {
+    // label 
+    public function printLabel(): string {
         if ($this->label != '') {
             return '<label class="' . $this->options['labelclass'] . '" for="' . $this->inputid . '">' . $this->label . '</label>' . PHP_EOL;
         }
         return '';
     }
-
-    public function printInput() {
+    // print input
+    public function printInput(): string {
         $help = '';
         if ($this->options['helptext'] != '') {
             $help = ' aria-describedby="' . $this->inputid . '_help"';
@@ -63,8 +71,8 @@ final class Autocompleter {
                 $this->options['inputclass'] . '"' . $help . '/>' . PHP_EOL;
         return $str;
     }
-
-    public function printJsInit() {
+    // print js init
+    public function printJsInit(): string {
         $str = '$(\'#' . $this->inputid . '\').sebautocompleter(\'' . $this->url . '\', {';
         $str .= 'resultlistclassitem: \'' . $this->options['resultlistclassitem'] . '\', ';
         $str .= 'activeitem: \'' . $this->options['activeitem'] . '\', ';
@@ -89,7 +97,7 @@ final class Autocompleter {
      *            normal string or translation key surrounded by #
      * @return string text to display
      */
-    private function translateOrPrint($key) {
+    private function translateOrPrint(string $key): string {
         if (preg_match('/^\#(.+)\#$/', $key, $matches)) {
             return addslashes(__($matches[1]));
         }
