@@ -2,7 +2,7 @@
 
 namespace Seblhaire\Autocompleter\Classes;
 
-**
+/**
  *Autocomplete builder claa
  * @property string $inputid input where autocompleter is built
  * @property string $label input label
