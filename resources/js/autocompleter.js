@@ -30,7 +30,11 @@ var SebAutocompleter = {
     },
     inputkeypress: function (e) { //event keypress
         var self = e.data.self;
-        if (e.which === 38 || e.which === 40 || e.which === 13) {
+        if (
+            e.which === 38 // arrow up
+            || e.which === 40 // arrow down
+            || e.which === 13 // enter
+        ) {
             e.preventDefault(); // Empêche le comportement par défaut
             self.selectValue(e);
             return;
@@ -56,8 +60,10 @@ var SebAutocompleter = {
                 } else {
                     self.currentElement++;
                 }
-            } else {
-                if (self.currentElement >= 1) {
+            } else { // keyup
+                if (self.currentElement == 1) {
+                    self.currentElement = self.resultlist.children('li').length;
+                } else {
                     self.currentElement--;
                 }
             }
