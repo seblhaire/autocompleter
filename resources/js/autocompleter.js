@@ -52,6 +52,12 @@ var SebAutocompleter = {
             if (self.currentElement > 0) {
                 self.resultlist.children('li:nth-child(' + self.currentElement + ')').click();
                 self.input.focus();
+            } else if (self.resultlist.children('li').length == 1){ // only one item
+                self.currentElement = 1;
+                self.resultlist.children('li').removeClass(self.options.activeitem);
+                self.resultlist.children('li:nth-child(' + self.currentElement + ')')
+                    .addClass(self.options.activeitem).click();
+                self.input.focus();
             }
         } else{
             if (e.which == 40) { // keydown
