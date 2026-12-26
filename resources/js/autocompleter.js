@@ -73,15 +73,8 @@ var SebAutocompleter = {
                     self.currentElement--;
                 }
             }
-            if (self.currentElement == 0) {
-                self.resultlist.children('li').removeClass(self.options.activeitem);
-                self.input.focus();
-                let len = self.input.val().length * 2;
-                self.input[0].setSelectionRange(len, len); //moves cursor to end of line
-            } else {
-                self.resultlist.children('li').removeClass(self.options.activeitem);
-                self.resultlist.children('li:nth-child(' + self.currentElement + ')').addClass(self.options.activeitem);
-            }
+            self.resultlist.children('li').removeClass(self.options.activeitem);
+            self.resultlist.children('li:nth-child(' + self.currentElement + ')').addClass(self.options.activeitem);
         }
     },
     search: function () { // search values
